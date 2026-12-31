@@ -62,9 +62,11 @@ const PresetsSheet = ({ pool, mod, onUse, onClose }: Props) => {
       ) : (
         <p className="label">{t("noPresets")}</p>
       )}
-      <button type="button" className="primary wide" onClick={onClose}>
-        {t("done")}
-      </button>
+      <div className="sheet__footer">
+        <button type="button" className="primary wide" onClick={onClose}>
+          {t("done")}
+        </button>
+      </div>
     </Sheet>
   );
 };

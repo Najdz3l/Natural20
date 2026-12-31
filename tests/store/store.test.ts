@@ -9,11 +9,14 @@ const DEFAULTS = {
   theme: "forest",
   lastRoll: null,
   history: [],
+  saveHistory: true,
   animation: "full",
   keepAwake: false,
   sound: true,
   rememberPool: false,
   pool: {},
+  mod: 0,
+  mode: "normal",
   presets: [],
 };
 
@@ -60,7 +63,7 @@ describe("saving", () => {
 
     store.getState().setLang("en");
 
-    const { pool: _pool, ...saved } = { ...DEFAULTS, lang: "en" };
+    const { lastRoll: _lastRoll, pool: _pool, mod: _mod, mode: _mode, ...saved } = { ...DEFAULTS, lang: "en" };
     expect(readSaved()).toEqual({ state: saved, version: 1 });
   });
 });
@@ -98,13 +101,24 @@ describe("broken data in LocalStorage", () => {
 });
 
 describe("rolls", () => {
-  test("keeps the last roll and the history after a reload", async () => {
+  test("keeps the last roll and the history after a reload when remembering", async () => {
     const before = await loadStore();
+    before.getState().setRememberPool(true);
     before.getState().addRoll(newRoll());
 
     const after = await loadStore();
 
     expect(after.getState().lastRoll).toEqual(ROLL);
+    expect(after.getState().history).toEqual([ROLL]);
+  });
+
+  test("keeps only the history after a reload when not remembering", async () => {
+    const before = await loadStore();
+    before.getState().addRoll(newRoll());
+
+    const after = await loadStore();
+
+    expect(after.getState().lastRoll).toBeNull();
     expect(after.getState().history).toEqual([ROLL]);
   });
 
@@ -139,7 +153,7 @@ describe("rolls", () => {
 
   test("drops broken saved rolls", async () => {
     const broken = { ...ROLL, dice: [{ sides: 8, value: "<img>", dropped: false }] };
-    save({ ...DEFAULTS, lastRoll: broken, history: [broken, ROLL, null] });
+    save({ ...DEFAULTS, rememberPool: true, lastRoll: broken, history: [broken, ROLL, null] });
 
     const store = await loadStore();
 
@@ -286,5 +300,53 @@ describe("presets", () => {
     const store = await loadStore();
 
     expect(store.getState().presets).toEqual([]);
+  });
+});
+
+describe("remembered modifiers", () => {
+  afterEach(() => localStorage.clear());
+
+  test("restores the modifier and advantage together with the dice", async () => {
+    const store = await loadStore();
+    store.getState().setRememberPool(true);
+    store.getState().updatePool(() => ({ 20: 1 }));
+    store.getState().setMod(5);
+    store.getState().setMode("adv");
+
+    const { pool, mod, mode } = (await loadStore()).getState();
+
+    expect({ pool, mod, mode }).toEqual({ pool: { 20: 1 }, mod: 5, mode: "adv" });
+  });
+
+  test("saves none of them while the setting is off", async () => {
+    const store = await loadStore();
+    store.getState().setMod(5);
+    store.getState().setMode("dis");
+
+    expect(readSaved().state).not.toHaveProperty("mod");
+    expect(readSaved().state).not.toHaveProperty("mode");
+    expect((await loadStore()).getState()).toMatchObject({ mod: 0, mode: "normal" });
+  });
+
+  test("drops broken saved modifiers", async () => {
+    save({ rememberPool: true, mod: 1000, mode: "lucky" });
+
+    expect((await loadStore()).getState()).toMatchObject({ mod: 0, mode: "normal" });
+  });
+});
+
+describe("history switched off", () => {
+  afterEach(() => localStorage.clear());
+
+  test("stops recording but keeps earlier rolls and still shows the last one", async () => {
+    const store = await loadStore();
+    store.getState().addRoll(newRoll());
+    store.getState().setSaveHistory(false);
+    const next = { ...newRoll(), time: 2000 };
+    store.getState().addRoll(next);
+
+    expect(store.getState().history).toEqual([ROLL]);
+    expect(store.getState().lastRoll).toBe(next);
+    expect((await loadStore()).getState().saveHistory).toBe(false);
   });
 });

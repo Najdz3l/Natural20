@@ -67,3 +67,27 @@ test("drops broken saved entries and keeps the limits", () => {
   expect(readPresets(many(30))).toHaveLength(MAX_PRESETS);
   expect(readPresets(many(6, { pinned: true })).filter(({ pinned }) => pinned)).toHaveLength(MAX_PINNED);
 });
+
+test("numbers a name that is already taken, within the length limit", () => {
+  const long = "a".repeat(MAX_NAME);
+  let presets = addPreset([], "Miecz", { 20: 1 }, 5);
+  presets = addPreset(presets, "miecz", { 6: 1 }, 0);
+  presets = addPreset(presets, "Miecz", { 8: 1 }, 0);
+  presets = addPreset(addPreset(presets, long, { 4: 1 }, 0), long, { 4: 1 }, 0);
+
+  expect(presets.map(({ name }) => name)).toEqual([
+    "Miecz",
+    "miecz (2)",
+    "Miecz (3)",
+    long,
+    `${"a".repeat(MAX_NAME - 4)} (2)`,
+  ]);
+});
+
+test("numbers a rename or a saved entry that repeats a name, but not a preset's own name", () => {
+  const presets = [preset(1), preset(2)];
+
+  expect(renamePreset(presets, 2, "Zestaw 1")[1]?.name).toBe("Zestaw 1 (2)");
+  expect(renamePreset(presets, 2, "Zestaw 2")[1]?.name).toBe("Zestaw 2");
+  expect(readPresets([preset(1), preset(2, { name: "Zestaw 1" })])[1]?.name).toBe("Zestaw 1 (2)");
+});

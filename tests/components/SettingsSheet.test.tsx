@@ -51,9 +51,9 @@ test("chooses the roll animation", async () => {
 test("turns remembering the pool on", async () => {
   const user = userEvent.setup();
   render(<SettingsSheet onClose={vi.fn()} />);
-  expect(button("Zapamiętaj pulę kości")).toHaveAttribute("aria-pressed", "false");
+  expect(button("Zapamiętaj kości i ostatni rzut")).toHaveAttribute("aria-pressed", "false");
 
-  await user.click(button("Zapamiętaj pulę kości"));
+  await user.click(button("Zapamiętaj kości i ostatni rzut"));
 
   expect(useStore.getState().rememberPool).toBe(true);
 });

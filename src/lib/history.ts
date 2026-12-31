@@ -33,14 +33,17 @@ export const isRoll = (roll: unknown): roll is Roll => {
 
 const dayKey = (time: number): string => new Date(time).toDateString();
 
-export const groupByDay = (history: Roll[]): Day[] =>
-  history.reduce<Day[]>((days, roll) => {
+// Po cofnięciu zegara rzuty z jednego dnia nie muszą stać obok siebie, więc grupa jest szukana po dacie
+export const groupByDay = (history: Roll[]): Day[] => {
+  const days = new Map<string, Day>();
+  for (const roll of history) {
     const key = dayKey(roll.time);
-    const last = days.at(-1);
-    if (last?.key === key) last.rolls.push(roll);
-    else days.push({ key, time: roll.time, rolls: [roll] });
-    return days;
-  }, []);
+    const day = days.get(key);
+    if (day) day.rolls.push(roll);
+    else days.set(key, { key, time: roll.time, rolls: [roll] });
+  }
+  return [...days.values()];
+};
 
 export const relativeDay = (time: number, now: number): "today" | "yesterday" | null => {
   if (dayKey(time) === dayKey(now)) return "today";

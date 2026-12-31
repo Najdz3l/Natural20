@@ -18,6 +18,8 @@ const HistorySheet = ({ onClose }: Props) => {
   const dieName = useDieName();
   const history = useStore((state) => state.history);
   const clearHistory = useStore((state) => state.clearHistory);
+  const saveHistory = useStore((state) => state.saveHistory);
+  const setSaveHistory = useStore((state) => state.setSaveHistory);
   const [openedAt] = useState(() => Date.now());
   const [isClearing, setClearing] = useState(false);
 
@@ -29,8 +31,23 @@ const HistorySheet = ({ onClose }: Props) => {
 
   return (
     <Sheet title={t("history")} onClose={onClose}>
+      {!saveHistory && (
+        <div className="notice">
+          <p>{t("historyOff")}</p>
+          <button
+            type="button"
+            className="primary wide"
+            onClick={() => {
+              setSaveHistory(true);
+              playUi("tap");
+            }}
+          >
+            {t("enableHistory")}
+          </button>
+        </div>
+      )}
       <ul className="history">
-        {!history.length && <li className="history__empty">{t("noHistory")}</li>}
+        {saveHistory && !history.length && <li className="history__empty">{t("noHistory")}</li>}
         {groupByDay(history).map((day) => (
           <Fragment key={day.key}>
             <li className="history__day">{dayName(day)}</li>
@@ -47,9 +64,6 @@ const HistorySheet = ({ onClose }: Props) => {
           </Fragment>
         ))}
       </ul>
-      <button type="button" className="wide" disabled={!history.length} onClick={() => setClearing(true)}>
-        {t("clearHistory")}
-      </button>
       {isClearing && (
         <ConfirmDialog
           question={t("confirmClear")}
@@ -63,9 +77,14 @@ const HistorySheet = ({ onClose }: Props) => {
           onCancel={() => setClearing(false)}
         />
       )}
-      <button type="button" className="primary wide" onClick={onClose}>
-        {t("done")}
-      </button>
+      <div className="sheet__footer">
+        <button type="button" className="wide" disabled={!history.length} onClick={() => setClearing(true)}>
+          {t("clearHistory")}
+        </button>
+        <button type="button" className="primary wide" onClick={onClose}>
+          {t("done")}
+        </button>
+      </div>
     </Sheet>
   );
 };

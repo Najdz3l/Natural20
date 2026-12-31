@@ -248,3 +248,34 @@ describe("holding a button", () => {
     expect(pool()).toHaveTextContent("1k6");
   });
 });
+
+test("finishes a roll when the browser storage is full", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(button("Dodaj k6"));
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    throw new DOMException("full", "QuotaExceededError");
+  });
+
+  await user.click(button("Rzuć"));
+
+  expect(button("Rzuć")).toBeEnabled();
+  expect(useStore.getState().history).toHaveLength(1);
+});
+
+test("says that history is off and turns it back on", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(button("Ustawienia"));
+  await user.click(button("Zapisuj historię"));
+  await user.click(button("Gotowe"));
+  await user.click(button("Historia"));
+
+  expect(screen.getByText("Historia jest wyłączona, więc nowe rzuty się nie zapisują.")).toBeInTheDocument();
+  expect(screen.queryByText("Jeszcze nie było rzutów.")).not.toBeInTheDocument();
+
+  await user.click(button("Włącz historię"));
+
+  expect(useStore.getState().saveHistory).toBe(true);
+  expect(screen.getByText("Jeszcze nie było rzutów.")).toBeInTheDocument();
+});

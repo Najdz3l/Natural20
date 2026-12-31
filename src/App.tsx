@@ -48,8 +48,10 @@ const App = () => {
   const animation = useStore((state) => state.animation);
   const hasSound = useStore((state) => state.sound);
   useWakeLock(useStore((state) => state.keepAwake));
-  const [mod, setMod] = useState(0);
-  const [mode, setMode] = useState<RollMode>("normal");
+  const mod = useStore((state) => state.mod);
+  const setMod = useStore((state) => state.setMod);
+  const mode = useStore((state) => state.mode);
+  const setMode = useStore((state) => state.setMode);
   const [rolling, setRolling] = useState<Roll | null>(null);
   const [openSheet, setOpenSheet] = useState<SheetName | null>(null);
 

@@ -344,6 +344,23 @@ button[aria-pressed="true"],
   color: var(--ink);
 }
 
+/* Przycisk zostaje na dole przy przewijaniu; ujemne wartości znoszą dolny margines arkusza */
+.sheet__footer {
+  position: sticky;
+  bottom: -28px;
+  margin: 8px -16px -28px;
+  padding: 8px 16px 28px;
+  background: linear-gradient(transparent, var(--card) 16px);
+}
+
+.sheet__footer .wide {
+  margin-top: 0;
+}
+
+.sheet__footer .wide + .wide {
+  margin-top: 16px;
+}
+
 .sheet[open] {
   animation: slide-up 0.22s ease-out;
 }
@@ -519,6 +536,18 @@ button[aria-pressed="true"],
   background: var(--bad);
   color: var(--on);
   font-weight: 800;
+}
+
+.notice {
+  margin-bottom: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  text-align: center;
+}
+
+.notice .wide {
+  margin-top: 10px;
 }
 
 .history {

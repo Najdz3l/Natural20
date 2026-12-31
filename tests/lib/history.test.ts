@@ -17,3 +17,11 @@ test("names today and yesterday by the calendar, not by 24 hours", () => {
   expect(relativeDay(at(2, 0), now)).toBe("yesterday");
   expect(relativeDay(at(1, 23), now)).toBeNull();
 });
+
+test("keeps one group per day after the clock was moved back", () => {
+  const at = (day: number) => ({ time: new Date(2026, 0, day, 12).getTime(), mod: 0, dice: [] });
+
+  const days = groupByDay([at(10), at(9), at(10)]);
+
+  expect(days.map(({ rolls }) => rolls.length)).toEqual([2, 1]);
+});

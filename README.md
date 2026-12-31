@@ -6,11 +6,11 @@ Rzuty kośćmi do Dungeons and Dragons na telefonie. Aplikacja PWA na GitHub Pag
 - dotknięcie dodaje kość, przytrzymanie dodaje lub odejmuje kolejne
 - modyfikator, przewaga i utrudnienie, wyróżnienie naturalnej 20 i 1
 - kości turlają się po ekranie (zwykły canvas 2D, bez WebGL)
-- historia 100 rzutów z podziałem na dni
+- historia 100 rzutów z podziałem na dni, którą można wyłączyć w ustawieniach
 - cztery motywy (Las, Lochy, Arkana, Grimuar), po polsku i angielsku
 - zapisane zestawy rzutów (do 20), z przypinaniem do 4 na ekranie głównym
 - dźwięk rzutu z nagrań (Kenney, CC0), gęstszy przy większej liczbie kości; sygnały naturalnej 20 i 1 oraz dźwięki akcji syntezowane w przeglądarce; wszystko działa offline
-- ustawienia: dźwięk, szybkość animacji (pełna, szybka, wyłączona), zapamiętywanie puli, blokada wygaszania ekranu (tylko po HTTPS)
+- ustawienia: dźwięk, szybkość animacji (pełna, szybka, wyłączona), zapamiętywanie kości, modyfikatorów i ostatniego rzutu, blokada wygaszania ekranu (tylko po HTTPS)
 - instalacja na telefonie i tryb offline
 
 ## Przed pierwszym deployem

@@ -25,6 +25,8 @@ const SettingsSheet = ({ onClose }: Props) => {
   const setRememberPool = useStore((state) => state.setRememberPool);
   const keepAwake = useStore((state) => state.keepAwake);
   const setKeepAwake = useStore((state) => state.setKeepAwake);
+  const saveHistory = useStore((state) => state.saveHistory);
+  const setSaveHistory = useStore((state) => state.setSaveHistory);
   const canKeepAwake = isWakeLockSupported();
   const sound = useStore((state) => state.sound);
   const setSound = useStore((state) => state.setSound);
@@ -90,6 +92,7 @@ const SettingsSheet = ({ onClose }: Props) => {
         ))}
       </div>
       <Toggle label={t("rememberPool")} isOn={rememberPool} onChange={pick(setRememberPool)} />
+      <Toggle label={t("saveHistory")} isOn={saveHistory} onChange={pick(setSaveHistory)} />
       <Toggle
         label={t("keepAwake")}
         isOn={canKeepAwake && keepAwake}
@@ -102,9 +105,11 @@ const SettingsSheet = ({ onClose }: Props) => {
           {t("keepAwakeUnavailable")}
         </p>
       )}
-      <button type="button" className="primary wide" onClick={onClose}>
-        {t("done")}
-      </button>
+      <div className="sheet__footer">
+        <button type="button" className="primary wide" onClick={onClose}>
+          {t("done")}
+        </button>
+      </div>
     </Sheet>
   );
 };

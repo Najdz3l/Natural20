@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type KeyboardEvent, useState } from "react";
 import { playUi } from "@/audio/playUi";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { useTranslation } from "@/i18n";
@@ -32,10 +32,17 @@ const PresetRow = ({ preset, onUse }: Props) => {
     setDraft(null);
   };
 
+  // Escape kończy tylko zmianę nazwy; bez preventDefault zamknąłby cały arkusz
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    setDraft(null);
+  };
+
   if (draft !== null) {
     return (
       <li>
-        <form className="preset" onSubmit={handleRename}>
+        <form className="preset" onSubmit={handleRename} onKeyDown={handleKeyDown}>
           <input
             aria-label={t("presetName")}
             value={draft}

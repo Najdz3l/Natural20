@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, test, vi } from "vitest";
 import App from "@/App";
@@ -58,4 +58,22 @@ test("renames a preset and deletes it only after confirming", async () => {
   await user.click(button("Usuń"));
 
   expect(useStore.getState().presets).toEqual([]);
+});
+
+test("cancels only the rename on Escape", async () => {
+  const user = userEvent.setup();
+  useStore.getState().savePreset("Miecz", { 20: 1 }, 5);
+  render(<App />);
+  await user.click(button("Zestawy"));
+  await user.click(button("Zmień nazwę: Miecz"));
+
+  await user.keyboard("abc");
+  const notCancelled = fireEvent.keyDown(screen.getByDisplayValue(/abc/), {
+    key: "Escape",
+  });
+
+  // Anulowane zdarzenie nie dochodzi do okna dialogowego, więc arkusz zostaje
+  expect(notCancelled).toBe(false);
+  expect(button("Zmień nazwę: Miecz")).toBeInTheDocument();
+  expect(useStore.getState().presets[0]?.name).toBe("Miecz");
 });
