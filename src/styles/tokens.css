@@ -1,0 +1,64 @@
+/* Domyślny motyw to "Las". Kolory kości są w src/lib/themes.ts, bo rysuje je canvas. */
+:root {
+  color-scheme: dark;
+
+  --bg: #0b1610;
+  --card: #132319;
+  --card2: #1d3325;
+  --ink: #ecf5e2;
+  --mute: #9fb59a;
+  --acc: #8ed062;
+  --acc2: #ffe27a;
+  --bad: #ff6b57;
+  --on: #0d2110;
+  --glow: #1f4a30;
+  --line: #3c5c3f;
+
+  --radius-button: 14px;
+  --radius-card: 26px;
+  --radius-sheet: 28px;
+
+  --display: Cinzel, "Trajan Pro", Georgia, serif;
+}
+
+:root[data-theme="dungeon"] {
+  --bg: #0f1012;
+  --card: #1a1c20;
+  --card2: #262a30;
+  --ink: #ece7e1;
+  --mute: #9da0a8;
+  --acc: #f07a2e;
+  --acc2: #ffc24d;
+  --bad: #ff5468;
+  --on: #1a0a02;
+  --glow: #4a1c14;
+  --line: #474b54;
+}
+
+:root[data-theme="arcane"] {
+  --bg: #0a0b1f;
+  --card: #141533;
+  --card2: #1f2048;
+  --ink: #eceaff;
+  --mute: #9d99c9;
+  --acc: #a78bfa;
+  --acc2: #2dd4bf;
+  --bad: #fb7185;
+  --on: #12092b;
+  --glow: #2c1d63;
+  --line: #3a3575;
+}
+
+:root[data-theme="grimoire"] {
+  --bg: #140f0a;
+  --card: #221a11;
+  --card2: #31251a;
+  --ink: #f2e6c9;
+  --mute: #b4a283;
+  --acc: #d9ad4e;
+  --acc2: #9ccf78;
+  --bad: #ef6a55;
+  --on: #1d1305;
+  --glow: #4d3415;
+  --line: #6e5330;
+}

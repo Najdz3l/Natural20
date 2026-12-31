@@ -1,0 +1,26 @@
+import type { Sides } from "@/lib/dice";
+
+const PATHS: Record<Sides, string> = {
+  2: "M16 3a13 13 0 1 0 0 26a13 13 0 0 0 0-26ZM16 8a8 8 0 1 0 0 16a8 8 0 0 0 0-16Z",
+  3: "M5 8L16 3L27 8V23L16 29L5 23ZM5 8L16 14L27 8M16 14V29",
+  4: "M16 3L30 27H2ZM16 3V19L2 27M16 19L30 27",
+  6: "M5 9L16 3L27 9V23L16 29L5 23ZM5 9L16 15L27 9M16 15V29",
+  8: "M16 2L29 16L16 30L3 16ZM3 16H29",
+  10: "M16 2L30 14L28 20L16 30L4 20L2 14ZM16 2L23 17L16 22L9 17ZM2 14L9 17M30 14L23 17M16 22V30",
+  12: "M16 2L29 11L24 28H8L3 11ZM16 9L23 14L20 22H12L9 14ZM16 2V9M29 11L23 14M24 28L20 22M8 28L12 22M3 11L9 14",
+  20: "M16 2L28 9V23L16 30L4 23V9ZM16 8L24 22H8ZM16 2V8M28 9L24 22M16 30L8 22M4 9L8 22M28 23L24 22M4 23L8 22M4 9L16 8L28 9M16 30L24 22",
+  100: "M10 4L18 14L10 26L2 14ZM22 6L30 16L22 28L14 16",
+};
+
+type Props = {
+  sides: Sides;
+  color: string;
+};
+
+const DieIcon = ({ sides, color }: Props) => (
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d={PATHS[sides]} fill="none" stroke={color} strokeWidth="1.7" strokeLinejoin="round" />
+  </svg>
+);
+
+export default DieIcon;
