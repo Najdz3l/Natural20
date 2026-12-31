@@ -42,7 +42,7 @@ const SettingsSheet = ({ onClose }: Props) => {
       <p id="theme-label" className="label">
         {t("theme")}
       </p>
-      <div className="chips" role="group" aria-labelledby="theme-label">
+      <div className="chips chips--scroll" role="group" aria-labelledby="theme-label">
         {THEME_IDS.map((option) => (
           <button key={option} type="button" aria-pressed={option === theme} onClick={() => pick(setTheme)(option)}>
             {t(option)}

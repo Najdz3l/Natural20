@@ -384,6 +384,18 @@ button[aria-pressed="true"],
   flex: 1;
 }
 
+/* Motywów może być więcej, niż mieści ekran: wtedy przewija się sam rząd, a nie cały arkusz */
+.chips--scroll {
+  overflow-x: auto;
+  /* Miejsce na obrys fokusu, który inaczej ucina przewijanie */
+  margin: -4px;
+  padding: 4px;
+}
+
+.chips--scroll button {
+  flex: 1 0 auto;
+}
+
 .toggle {
   display: flex;
   align-items: center;
